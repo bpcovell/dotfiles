@@ -7,10 +7,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -18,18 +14,13 @@
       self,
       nixpkgs,
       home-manager,
-      rust-overlay,
     }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        overlays = [ (import rust-overlay) ];
-      };
     in
     {
       homeConfigurations."bryan" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
+        pkgs = nixpkgs.legacyPackages.${system};
         modules = [
           {
             home = {
@@ -53,7 +44,6 @@
           ./modules/git.nix
           ./modules/kitty.nix
           ./modules/nvim.nix
-          ./modules/rust.nix
           ./modules/starship.nix
         ];
       };
