@@ -18,7 +18,6 @@
       grep = "grep --color=auto";
       fgrep = "fgrep --color=auto";
       egrep = "egrep --color=auto";
-      switch = "nix run home-manager -- switch --flake $HOME/dotfiles#zbook";
     };
 
     shellOptions = [ "histappend" "checkwinsize" ];
